@@ -1,6 +1,6 @@
 # Software
 
-The `ups_hat` library and its `ups-hat` service do everything the PinGoblin UPS HAT+ needs from the Pi. [Raspberry Pi setup](pi-configuration.md) installs them. The [UPS HAT+ API](../api/index.md) section documents the library in full.
+The `ups_hat` library and its `ups-hat` service do everything the PinGoblin UPS HAT+ needs from the Pi. They are installed in [Installation](installation.md). The [UPS HAT+ API](../api/index.md) section documents the library in full.
 
 ## What the service does
 
@@ -23,7 +23,7 @@ The `ups_hat` library and its `ups-hat` service do everything the PinGoblin UPS 
 | `sudo ups-hat install --pack dual --cell-mah 3000` | Installs the service, or changes the pack settings. |
 | `sudo ups-hat uninstall` | Removes the service and the shutdown hook. |
 
-To update or remove the software, see [Raspberry Pi setup](pi-configuration.md#update-the-software).
+To update or remove the software, see [Installation](installation.md#change-update-or-remove-the-software).
 
 ## Your own program
 

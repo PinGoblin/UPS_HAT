@@ -1,6 +1,6 @@
 # Operation
 
-The board has no on-board processor. The Raspberry Pi reads the board over I²C and decides when to shut down, so the `ups-hat` service must be installed for safe shutdowns (see [Raspberry Pi setup](pi-configuration.md)).
+The board has no on-board processor. The Raspberry Pi reads the board over I²C and decides when to shut down, so the `ups-hat` service must be installed for safe shutdowns (see [Installation](installation.md)).
 
 | State | What happens | LEDs |
 | --- | --- | --- |
@@ -32,4 +32,4 @@ The board has no on-board processor. The Raspberry Pi reads the board over I²C 
 
 **Cold.** Frosts below 0 °C occur in inland and alpine Australia. Do not charge the pack below 0 °C: charging a cold lithium cell plates lithium inside it, which permanently reduces its capacity and can cause an internal short. Let a cold pack warm to room temperature before connecting the adapter.
 
-**Shutdown hook.** The shutdown hook (installed in [Raspberry Pi setup](pi-configuration.md)) runs at the very end of every power-off. If no adapter is connected, it puts the charger into ship mode, which switches the board off immediately. If the adapter is connected and the shutdown was for low battery, it power-cycles the Pi so that it boots on mains. It does nothing on a reboot, or after a normal shutdown on mains.
+**Shutdown hook.** The shutdown hook (installed in [Installation](installation.md)) runs at the very end of every power-off. If no adapter is connected, it puts the charger into ship mode, which switches the board off immediately. If the adapter is connected and the shutdown was for low battery, it power-cycles the Pi so that it boots on mains. It does nothing on a reboot, or after a normal shutdown on mains.

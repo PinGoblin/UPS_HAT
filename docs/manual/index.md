@@ -1,12 +1,15 @@
 # PinGoblin UPS HAT+ User Manual
 
-The PinGoblin UPS HAT+ keeps a Raspberry Pi running from a 2-cell (2S) lithium-ion battery when mains power fails, and shuts the Pi down cleanly before the battery runs flat. It powers the Pi through the 40-pin header at 5.1 V and up to 5 A, so a Raspberry Pi 5 can run at full load with USB peripherals attached.
+The PinGoblin UPS HAT+ keeps a Raspberry Pi running from a 2-cell (2S) lithium-ion battery when mains power fails, and shuts the Pi down cleanly before the battery runs flat. It powers the Pi through the 40-pin header at 5.1 V and up to 5 A, so a Raspberry Pi 5 runs at full load with USB devices attached.
 
-This manual covers the UPS HAT+ hardware revision D and its battery, the UPS Pack board Rev B (DUAL or QUAD). Read the [safety section](safety.md) before connecting a battery.
+This manual covers the PinGoblin UPS HAT+ Ver 1.4 and its battery, the PinGoblin UPS Pack (DUAL or QUAD).
 
-![UPS HAT+ Rev D (Ver 1.4), angled view of the top side](images/ups-hat-3d.png)
+!!! danger "Before you fit any cells"
+    Read [Important safety information](safety.md). Lithium-ion cells fitted or charged the wrong way can cause a fire.
 
-*UPS HAT+ Rev D (board marking Ver 1.4). The USB-C input is on the left edge, the 40-pin header's pins come through along the top edge, and the yellow XT30 battery connector J3 is at the bottom edge. Rendered from the production Gerber files.*
+![PinGoblin UPS HAT+, angled view of the top side](images/ups-hat-3d.png)
+
+*The USB-C input is on the left edge, the 40-pin header pins come through along the top edge, and the yellow XT30 battery connector J3 is on the bottom edge.*
 
 ## Contents
 
@@ -22,7 +25,7 @@ This manual covers the UPS HAT+ hardware revision D and its battery, the UPS Pac
 - [Board overview](board-overview.md)
 - [Shipping, storage and disposal](shipping-storage.md)
 - [Appendix A: Electrical characteristics](appendix-a.md)
-- [Appendix B: UPS HAT+ technical information](appendix-b.md)
-- [Appendix C: UPS Pack technical information](appendix-c.md)
+- [Appendix B: PinGoblin UPS HAT+ technical information](appendix-b.md)
+- [Appendix C: PinGoblin UPS Pack technical information](appendix-c.md)
 - [Battery requirements](battery.md)
 - [Important safety information](safety.md)

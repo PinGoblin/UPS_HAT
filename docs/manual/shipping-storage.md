@@ -1,19 +1,33 @@
 # Shipping, storage and disposal
 
-**As supplied:** the board ships without a battery in an anti-static bag. It contains no lithium cells, so it is not classed as dangerous goods and can be sent by standard post or air freight.
+## As supplied
 
-**Shipping a unit with a battery fitted** (for example, returning a complete system): lithium-ion batteries are regulated dangerous goods (UN3480 for batteries alone, UN3481 when packed with or fitted in equipment).
+The board ships without cells, in an anti-static bag. It contains no lithium cells, so it is not dangerous goods and can be sent by standard post or air freight.
 
-- Remove the cells from their holders before packing, and pack them separately in individual insulating sleeves or cases.
-- For air transport, discharge the battery to 30 % charge or less.
-- Pack the battery so it cannot move, be crushed or short-circuit.
-- Check your carrier's rules before sending. Many postal services accept only batteries fitted in equipment, or ban them from air mail entirely.
+## Shipping with cells fitted
 
-**Storage**
+Lithium-ion batteries are regulated dangerous goods: UN3480 for batteries alone, UN3481 when packed with or fitted in equipment.
 
-- Store the boards in their anti-static bags in a dry place between −20 °C and 60 °C.
-- For storage longer than a week, shut down the Pi on battery so the HAT enters ship mode, then switch the pack OFF. Switched on, the pack's temperature monitor draws about 0.5 mA (about 12 mAh a day). Unplugged from the HAT, a pack switched OFF still draws about 0.25 mA (about 6 mAh a day).
-- For storage longer than a month, charge the battery to about 50 % first, or remove the cells.
-- Store batteries between 10 °C and 25 °C, away from flammable materials, and check their charge every 3 months.
+1. Remove the cells from their holders and pack them separately, each in an insulating sleeve or case.
+2. For air transport, discharge the cells to 30 % charge or less.
+3. Pack the cells so they cannot move, be crushed or short-circuit.
+4. Check your carrier's rules before sending. Many postal services accept batteries only when fitted in equipment, or ban them from air mail.
 
-**Disposal:** do not put the board or battery in household waste. Take electronic waste and lithium batteries to an approved recycling point. Tape over the battery terminals before recycling.
+## Storage
+
+| Storage time | Do |
+| --- | --- |
+| Over a week | Shut the Pi down on battery, so the board enters ship mode, then switch the pack OFF. |
+| Over a month | Also charge the cells to 50 % first, or remove them. |
+| Any time | Keep the boards in their anti-static bags in a dry place at −20 °C to 60 °C. Keep the cells at 10–25 °C, away from flammable materials, and check their charge every 3 months. |
+
+Pack drain:
+
+| Pack switch | Drain |
+| --- | --- |
+| ON | 0.50 mA (12 mAh a day), for the temperature monitor |
+| OFF, unplugged from the HAT | 0.25 mA (6 mAh a day) |
+
+## Disposal
+
+Do not put the board or the cells in household waste. Take electronic waste and lithium-ion cells to an approved recycling point. Tape over the cell terminals before recycling.

@@ -21,7 +21,7 @@ Lithium-ion batteries are regulated dangerous goods: UN3480 for batteries alone,
 | Over a month | Also charge the cells to 50 % first, or remove them. |
 | Any time | Keep the boards in their anti-static bags in a dry place at −20 °C to 60 °C. Keep the cells at 10–25 °C, away from flammable materials, and check their charge every 3 months. |
 
-Pack drain (final figures after prototype testing):
+Pack drain:
 
 | Pack switch | Drain |
 | --- | --- |

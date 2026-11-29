@@ -17,8 +17,8 @@ You need Raspberry Pi OS Bookworm or later, an internet connection, and a USB-C 
 
 The first start must be on the adapter: A newly fitted pack gives no output until the board has had USB-C power once.
 
-!!! warning "The Pi's own USB-C port"
-    Do not connect a power supply to the Pi's own USB-C port. The PinGoblin UPS HAT+ supplies everything the Pi needs.
+!!! info "The Pi's own USB-C port"
+    The Pi needs no supply of its own. If one is connected, the PinGoblin UPS HAT+ blocks it from feeding back into the board.
 
 ## 2. Enable I²C
 

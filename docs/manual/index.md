@@ -2,7 +2,7 @@
 
 The PinGoblin UPS HAT+ keeps a Raspberry Pi running from a 2-cell (2S) lithium-ion battery when mains power fails, and shuts the Pi down cleanly before the battery runs flat. It powers the Pi through the 40-pin header at 5.1 V and up to 5 A, so a Raspberry Pi 5 runs at full load with USB devices attached.
 
-This manual covers the PinGoblin UPS HAT+ revision D and its battery, the PinGoblin UPS Pack (DUAL or QUAD).
+This manual covers the PinGoblin UPS HAT+ Ver 1.4 and its battery, the PinGoblin UPS Pack (DUAL or QUAD).
 
 !!! danger "Before you fit any cells"
     Read [Important safety information](safety.md). Lithium-ion cells fitted or charged the wrong way can cause a fire.

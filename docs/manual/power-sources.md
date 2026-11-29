@@ -6,7 +6,7 @@ The Pi's 5.1 V supply is the same from every source; the source sets only how mu
 
 ## On the adapter
 
-Power the adapter cannot cover comes from the pack, while the pack is connected and charged. All figures in this table are final figures after prototype testing.
+Power the adapter cannot cover comes from the pack, while the pack is connected and charged.
 
 | Adapter (USB-C contract) | Input current limit | Power for the Pi from the adapter | Pi current at 5.1 V | Result |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ With the pack flat, switched off or tripped, nothing makes up a shortfall: If th
 
 ## On battery
 
-With no adapter, the Pi has the full 25.5 W (5 A) at every pack voltage down to the software shutdown. The pack current rises as the pack voltage falls. All figures in this table are final figures after prototype testing.
+With no adapter, the Pi has the full 25.5 W (5 A) at every pack voltage down to the software shutdown. The pack current rises as the pack voltage falls.
 
 | Pack state | Pack voltage | Power for the Pi | Pack current at 5 A out | Current per cell, DUAL / QUAD |
 | --- | --- | --- | --- | --- |

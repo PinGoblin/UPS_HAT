@@ -22,4 +22,4 @@
 | The Pi does not restart when mains returns | The Pi halted on mains and is waiting for its power button | Press the Pi's power button, or disconnect and reconnect the adapter. |
 | The board still never runs from the pack after charging, and every cell measures above 3.0 V | The pack's 10 A fuse has blown after a short circuit | The pack fuse is soldered to the pack board and is not user-serviceable. Contact PinGoblin support. |
 
-If the problem continues, note the board revision and the output of `i2cdetect -y 1` and `journalctl -u ups-hat -n 50`, then contact PinGoblin support.
+If the problem continues, note the version number printed on the board and the output of `i2cdetect -y 1` and `journalctl -u ups-hat -n 50`, then contact PinGoblin support.

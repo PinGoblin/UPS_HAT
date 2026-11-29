@@ -25,8 +25,6 @@ Any 2S lithium-ion pack (8.4 V full) with a built-in protection circuit and an X
 
 Cells in series add their voltage; cells in parallel add their capacity. Both packs are 2S, so a DUAL pack has one cell's capacity at 7.2 V, and a QUAD pack has two cells' capacity.
 
-Runtimes and charge times are final figures after prototype testing.
-
 | Pack | Example cells | Capacity | Usable energy (8.2 V charge) | Current per cell at 5 A output | Runtime at 6 W (Pi 5, typical) | Runtime at 15 W (heavy load) | Charge current and time |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | DUAL (2S1P) | 2 × 18650, 3,000 mAh | 3.0 Ah | 19.5 Wh | 4.7 A | 2.7 h | 1.1 h | 1.5 A, 2.5 h |

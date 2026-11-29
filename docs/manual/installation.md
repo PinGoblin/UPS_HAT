@@ -2,9 +2,17 @@
 
 You need Raspberry Pi OS Bookworm or later, an internet connection, and a USB-C PD adapter that offers 9 V or 15 V at 3 A (see [Power sources](power-sources.md)).
 
+**Minimum connections:** The PinGoblin UPS HAT+ on the Pi's 40-pin header, the PinGoblin UPS Pack in J3, and the USB-C adapter in J1.
+
+| Connection | Status |
+| --- | --- |
+| 40-pin header to the Raspberry Pi | **(Required)** |
+| J3: PinGoblin UPS Pack, XT30 | **(Required)** for battery backup |
+| J1: USB-C PD adapter | **(Required)** for the first start and for charging |
+
 ## 1. Connect power
 
-1. Switch the UPS Pack ON and plug its XT30 lead into J3.
+1. Switch the PinGoblin UPS Pack ON and plug its XT30 lead into J3.
 2. Connect the USB-C adapter to J1. The Pi starts.
 
 The first start must be on the adapter: A newly fitted pack gives no output until the board has had USB-C power once.

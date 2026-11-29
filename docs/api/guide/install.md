@@ -73,9 +73,13 @@ Raspberry Pi only.
 | `ups-hat registers` | Dump the charger registers. |
 | `ups-hat pd` | USB-C PD configuration and contract. |
 | `ups-hat poweroff [low]` | Shutdown hook: Ship mode, reset or nothing. |
+| `sudo ups-hat install [--pack dual\|quad] [--cell-mah N]` | Install and start the service and the shutdown hook: See [Power-off integration](power-off.md). |
+| `sudo ups-hat uninstall` | Remove the service, the hook and the settings file. |
+| `ups-hat service` | The monitoring loop that the service runs. |
 
 | Environment variable | Default | Meaning |
 |---|---|---|
 | `UPS_HAT_CELLS_PARALLEL` | `1` | `1` for a DUAL pack (2 cells), `2` for a QUAD pack (4 cells). |
 | `UPS_HAT_CELL_MAH` | `3000` | Rated capacity of one cell. |
+| `UPS_HAT_LOW_SOC` | `5` | The service shuts the Pi down at this state of charge (%). |
 | `UPS_HAT_STATE` | `/var/lib/ups-hat/state.json` | File for learned battery data. |

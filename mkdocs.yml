@@ -30,23 +30,26 @@ nav:
   - Home: index.md
   - UPS HAT+ User Manual:
       - manual/index.md
-      - Key features: manual/key-features.md
-      - Specifications: manual/specifications.md
-      - Compatibility: manual/compatibility.md
-      - Power sources: manual/power-sources.md
-      - What's in the box: manual/in-the-box.md
-      - Important safety information: manual/safety.md
-      - Board overview: manual/board-overview.md
-      - Battery requirements: manual/battery.md
-      - Installation: manual/installation.md
-      - Raspberry Pi configuration: manual/pi-configuration.md
-      - Operation: manual/operation.md
-      - Software: manual/software.md
-      - Troubleshooting: manual/troubleshooting.md
-      - Shipping, storage and disposal: manual/shipping-storage.md
-      - "Appendix A: Electrical characteristics": manual/appendix-a.md
-      - "Appendix B: UPS HAT+ technical information": manual/appendix-b.md
-      - "Appendix C: UPS Pack technical information": manual/appendix-c.md
+      - Getting started:
+          - Important safety information: manual/safety.md
+          - What's in the box: manual/in-the-box.md
+          - Battery requirements: manual/battery.md
+          - Installation: manual/installation.md
+          - Raspberry Pi setup: manual/pi-configuration.md
+      - Using the board:
+          - Operation: manual/operation.md
+          - Software: manual/software.md
+          - Power sources: manual/power-sources.md
+          - Troubleshooting: manual/troubleshooting.md
+          - Shipping, storage and disposal: manual/shipping-storage.md
+      - Reference:
+          - Key features: manual/key-features.md
+          - Specifications: manual/specifications.md
+          - Compatibility: manual/compatibility.md
+          - Board overview: manual/board-overview.md
+          - "Appendix A: Electrical characteristics": manual/appendix-a.md
+          - "Appendix B: UPS HAT+ technical information": manual/appendix-b.md
+          - "Appendix C: UPS Pack technical information": manual/appendix-c.md
   - UPS HAT+ API:
       - api/index.md
       - Guide:

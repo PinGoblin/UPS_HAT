@@ -1,34 +1,35 @@
 # Power-off integration (Raspberry Pi OS)
 
-The service shuts the Pi down cleanly at low battery. The shutdown hook then turns the PinGoblin UPS HAT+ off, so the UPS Pack is not drained while the Pi is halted.
+The `ups-hat` service shuts the Pi down cleanly at low battery. The shutdown hook then turns the PinGoblin UPS HAT+ off, so the UPS Pack is not drained while the Pi is halted. Both are part of the library.
 
 ## Install
 
 1. [Install the library](install.md).
-2. Copy the examples and install the service and the shutdown hook:
+2. Install and start the service and the hook. Give your pack type (`dual` or `quad`) and the rated capacity of one cell:
 
     ```sh
-    sudo mkdir -p /usr/local/lib/ups-hat
-    sudo cp -r examples /usr/local/lib/ups-hat/
-    sudo cp examples/systemd/ups-hat.service /etc/systemd/system/
-    sudo cp examples/systemd/ups-hat-shutdown /usr/lib/systemd/system-shutdown/
-    sudo chmod +x /usr/lib/systemd/system-shutdown/ups-hat-shutdown
+    sudo ups-hat install --pack dual --cell-mah 3000
     ```
 
-3. Edit the `Environment=` lines in `/etc/systemd/system/ups-hat.service` to match your pack: `UPS_HAT_CELLS_PARALLEL=1` for a DUAL pack, `2` for a QUAD pack.
-4. Start the service:
+The command writes three files, then enables and starts the service:
 
-    ```sh
-    sudo systemctl enable --now ups-hat
-    ```
+| File | What it is |
+|---|---|
+| `/etc/default/ups-hat` | Settings: `UPS_HAT_CELLS_PARALLEL`, `UPS_HAT_CELL_MAH`, `UPS_HAT_LOW_SOC`. Read by the service and the hook. |
+| `/etc/systemd/system/ups-hat.service` | The service. It runs `python3 -m ups_hat.cli service`. |
+| `/usr/lib/systemd/system-shutdown/ups-hat-shutdown` | The shutdown hook. |
+
+Run the command again to change the settings: Options you leave out keep their current values. After editing `/etc/default/ups-hat` by hand, run `sudo systemctl restart ups-hat`. `sudo ups-hat uninstall` removes all three files.
 
 ## The service
 
-`examples/pi_daemon.py`:
+`ups-hat service`:
 
 - Polls every 2 s and logs every fault to the journal (`journalctl -u ups-hat`).
 - Writes the latest status to `/run/ups-hat/status.json` for other programs.
 - At low battery, creates `/run/ups-lowbatt` and runs `systemctl poweroff`.
+
+`examples/pi_daemon.py` in the repository is the same loop as a standalone script, as a starting point for your own monitoring program.
 
 ## The shutdown hook
 

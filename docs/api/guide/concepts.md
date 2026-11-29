@@ -51,6 +51,7 @@ With `auto_configure=True`, the library sets:
 - The measurement ADC on, at 15 bits.
 - Discharge-current measurement on, so the battery current is valid on battery power.
 - `SFET_PRESENT`, which enables ship mode and the SW1 wake-up.
+- The short SW1 wake-up: A 15 ms press of SW1 wakes the board from ship mode. The charger's own default needs a 1 s hold.
 
 It checks these every minute and re-applies them after a charger reset, reporting `CHG_RESET_DETECTED` when it does. On every change of USB-C contract, it sets the charger's input current limit to suit the contract.
 

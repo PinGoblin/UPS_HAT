@@ -65,6 +65,10 @@ PYTHONPATH=. python3 examples/pi_status.py --mock
 
 Testing, CI, releases and the generated fault codes page: See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Version 1.4.1
+
+A short press of SW1 now wakes the board from ship mode, as the manual describes. Before 1.4.1, SW1 had to be held for 1 s.
+
 ## Version 1.4.0
 
 The main class is `UPS` and the base error class is `UPSError`. Code written for 1.3 needs those two names changed; nothing else in the interface changed.

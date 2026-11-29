@@ -330,8 +330,9 @@ class UPS:
         """Apply the board's charger settings. Safe to call at any time.
 
         Turns the charger watchdog off, the ADC on (continuous, 15-bit) and discharge-current
-        sensing on; sets the charge voltage and current; sets `SFET_PRESENT` when the ship FET
-        is fitted; and restores the charge-enable state.
+        sensing on; sets the charge voltage and current; when the ship FET is fitted, sets
+        `SFET_PRESENT` and the short SW1 wake-up (a 15 ms press wakes the board from ship
+        mode); and restores the charge-enable state.
 
         Raises:
             DeviceNotFound: The charger is not answering.
@@ -350,6 +351,7 @@ class UPS:
         c.charge_current = self.target_charge_current
         if self.ship_fet:
             c.sfet_present = True                  # unlocks SDRV_CTRL and QON
+            c.ship_wakeup_short = True             # a short SW1 press (15 ms) wakes from ship mode
         if not self._charge_disabled_by_protect:
             c.charge_enabled = self._charging_wanted
         self._last_config_check = now_s()
@@ -360,7 +362,7 @@ class UPS:
             return True
         if c.watchdog_s != 0 or not c.adc_enabled:
             return True
-        if self.ship_fet and not c.sfet_present:
+        if self.ship_fet and not (c.sfet_present and c.ship_wakeup_short):
             return True
         return False
 

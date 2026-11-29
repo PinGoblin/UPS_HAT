@@ -62,6 +62,7 @@ class ConstructionTests(BoardTestCase):
         c = u.charger
         self.assertEqual(c.watchdog_s, 0)
         self.assertTrue(c.adc_enabled and c.ibat_discharge_sensing and c.sfet_present and c.charge_enabled)
+        self.assertTrue(c.ship_wakeup_short)          # a short SW1 press wakes from ship mode
         self.assertAlmostEqual(c.charge_voltage, 8.2)
         self.assertAlmostEqual(c.charge_current, 1.5)
 
@@ -73,6 +74,7 @@ class ConstructionTests(BoardTestCase):
     def test_no_ship_fet(self):
         _, u = self.make(ship_fet=False)
         self.assertFalse(u.charger.sfet_present)
+        self.assertFalse(u.charger.ship_wakeup_short)
         for method in (u.ship_mode, u.shutdown_mode, u.system_reset):
             with self.subTest(method=method.__name__), self.assertRaises(NotSupported):
                 method()
@@ -200,6 +202,9 @@ class RecoveryTests(BoardTestCase):
         self.assertTrue(u._settings_lost())
         u.configure()
         u.charger.sfet_present = False
+        self.assertTrue(u._settings_lost())
+        u.configure()
+        u.charger.ship_wakeup_short = False
         self.assertTrue(u._settings_lost())
         u.configure()
         u.charger.adc_enable(False)

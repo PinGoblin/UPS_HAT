@@ -18,7 +18,7 @@ These limits apply to the PinGoblin UPS HAT+ Ver 1.4 over 0–45 °C ambient, un
 | Parameter | Conditions | Min | Typ | Max | Unit |
 | --- | --- | --- | --- | --- | --- |
 | Charge voltage, software setting | `ups-hat` service running (4.10 V per cell) | 8.18 | 8.20 | 8.25 | V |
-| Charge voltage, hardware default | Before the service first runs, or after the cells are removed | 8.38 | 8.40 | 8.45 | V |
+| Charge voltage, hardware default | Before the service first runs, or after the pack is disconnected | 8.38 | 8.40 | 8.45 | V |
 | Charge current, 2S1P setting | Any input voltage | 1.41 | 1.50 | 1.65 | A |
 | Charge current, 2S2P setting | Any input voltage | 1.87 | 2.00 | 2.16 | A |
 | Charge current, hardware default | Before the service first runs | 0.95 | 1.00 | 1.08 | A |
@@ -30,25 +30,14 @@ These limits apply to the PinGoblin UPS HAT+ Ver 1.4 over 0–45 °C ambient, un
 
 Charge current is reduced automatically when the input current limit is reached, so the Raspberry Pi's load always takes priority over charging.
 
-## A.3 PinGoblin UPS Pack
+## A.3 Battery input (J3)
 
 | Parameter | Conditions | Min | Typ | Max | Unit |
 | --- | --- | --- | --- | --- | --- |
 | Pack voltage range | 2S lithium-ion | 6.0 | 7.2 | 8.4 | V |
-| Cell over-charge cut-off (charging stops) | Per cell |  | 4.25 |  | V |
-| Cell over-discharge cut-off (output stops) | Per cell |  | 2.80 |  | V |
-| Discharge over-current cut-off | 200 mV ±30 mV across the two protection MOSFETs | 8 |  | 19 | A |
-| Short-circuit detection | Voltage across the protection MOSFETs; 150–400 µs delay | 0.6 | 1.0 | 1.4 | V |
-| Charge over-current cut-off | −210 mV across the protection MOSFETs | 10 |  | 17 | A |
-| Balancing turns on | Per cell, rising |  | 4.20 |  | V |
-| Balancing turns off | Per cell, falling |  | 4.19 |  | V |
-| Balancing current | Per cell at 4.2 V: DUAL (270 Ω) / QUAD (120 Ω) |  | 15 / 35 |  | mA |
-| Temperature cut-off | NTC between the cells, rising | 57.8 | 59.4 | 61.0 | °C |
-| Temperature release | NTC between the cells, falling | 54.2 | 55.7 | 57.2 | °C |
-| Pack fuse | F1, fast-acting |  | 10 |  | A |
 | Battery current at full output | 5 A output, 6.0 V pack |  | 4.7 |  | A |
 
-The 10 A fuse is the upper limit on the pack current. After an over-discharge, a short circuit, or a switch-off by the pack switch or the temperature cut-off, the pack stays off until a charger is connected: Plug in the USB-C adapter. Detection delays and threshold tolerances are in the HYCON HY2120 datasheet. On the QUAD pack the temperature limits are 57.7–61.1 °C.
+The board has no cell protection: The pack must have its own protection circuit.
 
 ## A.4 5 V output (header pins 2 and 4)
 
@@ -73,11 +62,9 @@ The output switch-on and switch-off limits include the converter's enable-thresh
 | Parameter | Conditions | Min | Typ | Max | Unit |
 | --- | --- | --- | --- | --- | --- |
 | PinGoblin UPS HAT+ in ship mode (board off) | 8 V pack, Pi off |  | 11 | 20 | µA |
-| PinGoblin UPS Pack, switch OFF | Plugged into the HAT / on its own |  | 30 / 250 |  | µA |
-| PinGoblin UPS Pack, switch ON | Temperature monitor running: DUAL / QUAD |  | 0.50 / 0.56 |  | mA |
 | PinGoblin UPS HAT+ running, no load | Output on, Pi disconnected, includes the 5 V LED |  | 3 |  | mA |
 
-With the board in ship mode and the pack switched OFF, a 3,000 mAh pack loses 1 % of its charge per month. With the pack switched ON, its temperature monitor adds 12 mAh a day, so switch the pack OFF for storage.
+These figures are the board's drain only. The pack's own drain is in its documentation.
 
 ## A.6 Interfaces and environment
 
@@ -87,8 +74,7 @@ With the board in ship mode and the pack switched OFF, a 3,000 mAh pack loses 1 
 | I²C clock frequency |  |  | 100 | 400 | kHz |
 | ID EEPROM supply | Pi 3.3 V rail (pins 1 and 17) |  | 3.3 |  | V |
 | ESD rating, USB-C CC and data pins | Protection diode rating (IEC 61000-4-2) |  |  | 22 | kV |
-| Charging ambient temperature | Cells; the board has no temperature sensor | 0 |  | 45 | °C |
+| Charging ambient temperature | The pack; the board has no battery temperature sensor | 0 |  | 45 | °C |
 | Operating ambient temperature | Board, pack and Pi running, on the adapter or on battery | 0 |  | 45 | °C |
 | Storage temperature | Board only, in its anti-static bag | −20 |  | 60 | °C |
-| Battery storage temperature | Cells, under a month (10–25 °C for long-term storage) | −20 |  | 45 | °C |
 

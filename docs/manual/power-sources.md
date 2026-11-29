@@ -22,11 +22,11 @@ With the pack flat, switched off or tripped, nothing makes up a shortfall: If th
 
 With no adapter, the Pi has the full 25.5 W (5 A) at every pack voltage down to the software shutdown. The pack current rises as the pack voltage falls.
 
-| Pack state | Pack voltage | Power for the Pi | Pack current at 5 A out | Current per cell, DUAL / QUAD |
-| --- | --- | --- | --- | --- |
-| Full (4.10 V per cell) | 8.2 V | 25.5 W | 3.4 A | 3.4 A / 1.7 A |
-| Nominal (3.7 V per cell) | 7.4 V | 25.5 W | 3.7 A | 3.7 A / 1.9 A |
-| Low (3.3 V per cell) | 6.6 V | 25.5 W | 4.2 A | 4.2 A / 2.1 A |
-| Software shutdown (3.1 V per cell) | 6.2 V | 25.5 W | 4.5 A | 4.5 A / 2.3 A |
+| Pack state | Pack voltage | Power for the Pi | Pack current at 5 A out |
+| --- | --- | --- | --- |
+| Full (4.10 V per cell) | 8.2 V | 25.5 W | 3.4 A |
+| Nominal (3.7 V per cell) | 7.4 V | 25.5 W | 3.7 A |
+| Low (3.3 V per cell) | 6.6 V | 25.5 W | 4.2 A |
+| Software shutdown (3.1 V per cell) | 6.2 V | 25.5 W | 4.5 A |
 
-At a typical 8 W Pi 5 load, the pack supplies 1.1–1.5 A. Every figure stays below the pack's 8 A minimum over-current trip. Use cells rated for at least 5 A continuous.
+At a typical 8 W Pi 5 load, the pack supplies 1.1–1.5 A. Use a pack rated for at least 5 A continuous discharge.

@@ -19,25 +19,21 @@ The PinGoblin UPS HAT+ has no processor of its own. The Raspberry Pi reads the b
 | Restart after a power cut | Reconnect the adapter. The board wakes and the Pi starts, even if the battery was flat. |
 
 !!! danger "Unplugging the pack"
-    **Do not unplug the PinGoblin UPS Pack from J3 while the Pi runs on battery.** The Pi loses power at once, which can corrupt its SD card or SSD. With the adapter connected, unplugging the pack is safe.
+    **Do not unplug the pack from J3 while the Pi runs on battery.** The Pi loses power at once, which can corrupt its SD card or SSD. With the adapter connected, unplugging the pack is safe.
 
-## Pack switch and temperature cut-off
+## When the pack switches itself off
 
-The pack's own switch turns its output off completely: Use it for storage and transport.
-
-If the cells reach 59 °C, the pack switches itself off. After the switch is turned back ON, or the cells have cooled below 56 °C, the pack stays off until the board next has USB-C power: Connect the adapter to bring it back. On battery alone, the Pi loses power without a clean shutdown when the pack switches off, so give the pack ventilation and keep it out of the sun.
+If the pack's protection switches it off, for example after a deep discharge, connect the adapter: The pack switches back on once it accepts charge. On battery alone, the Pi loses power without a clean shutdown when the pack switches off.
 
 ## Temperature limits
 
 | Condition | Min | Max | Notes |
 | --- | --- | --- | --- |
 | Running, on the adapter or on battery | 0 °C | 45 °C | Air around the board and the pack. The Raspberry Pi 5 itself is rated to 50 °C |
-| Charging the cells | 0 °C | 45 °C | Nothing on the board or the pack stops charging outside this range |
-| Cells, at any time | – | 59 °C | The pack switches itself off at 59 °C and back on below 56 °C |
+| Charging the pack | 0 °C | 45 °C | Nothing on the board stops charging outside this range |
 | Storage, board only | −20 °C | 60 °C | In its anti-static bag |
-| Storage, cells, under a month | −20 °C | 45 °C | For long-term storage, keep them at 10–25 °C |
 
-**Hot cars:** On a hot day the cabin of a parked car reaches 60–75 °C, beyond every limit above. Do not leave the pack in a parked car in summer. A Pi powered from the car keeps running from the adapter, but has no battery backup until the pack cools.
+**Hot cars:** On a hot day the cabin of a parked car reaches 60–75 °C, beyond every limit above. Do not leave the board or the pack in a parked car in summer.
 
 !!! danger "Cold"
     **Do not charge the pack below 0 °C.** Charging a cold lithium-ion cell plates lithium inside it, which permanently reduces its capacity and can cause an internal short circuit. Let a cold pack warm to room temperature before connecting the adapter. Frosts below 0 °C occur in inland and alpine Australia.

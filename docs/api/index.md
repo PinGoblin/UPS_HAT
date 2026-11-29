@@ -49,3 +49,4 @@ ups.run(interval_s=2)       # poll forever
 - [Safety and limits](guide/safety.md): Limits the library enforces, and calls that can cause damage.
 - [Fault codes](faults.md): Every fault, its meaning and what to do.
 - [API reference](reference/ups.md): Every class, method and property.
+- [Glossary](glossary.md)

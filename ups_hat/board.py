@@ -1025,7 +1025,7 @@ class UPS:
             found.append(("BAT_SELF_DISCHARGE", {"hours_between_recharges": min(iv[-2:]) / 3600.0}, False))
 
     def _diagnose_ts(self, s, t, found):
-        """No battery NTC on Rev D: R4 10k / R5 15k hold TS at 60 % of REGN (normal temperature).
+        """No battery NTC on the board: R4 10k / R5 15k hold TS at 60 % of REGN (normal temperature).
         A cold/hot TS state can only mean the divider is damaged, which blocks charging."""
         st = s.status
         bad = any(st.get(f) for f in ("TS_COLD", "TS_COOL", "TS_WARM", "TS_HOT"))

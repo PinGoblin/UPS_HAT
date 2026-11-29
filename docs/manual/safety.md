@@ -1,25 +1,20 @@
 # Important safety information
 
-Lithium-ion cells store a lot of energy. Misuse can cause fire, burns or explosion. Read and follow these instructions.
+Lithium-ion battery packs store a lot of energy. Misuse can cause fire, burns or explosion. Read and follow these instructions, and the safety information that came with your battery pack.
 
 ## Actions that cause damage
 
-- **Do not use LiFePO4 (3.2 V) cells: The board over-charges them.**
+- **Do not connect a LiFePO4 (3.2 V per cell) pack: The board over-charges it.**
 - **Do not connect a pack wired backwards: The board has no reverse-polarity protection, and the pack damages it.**
-- **Do not mix cells of different makes, capacities, ages or voltages: On the QUAD pack they pass a large current between them the moment they are fitted.**
-- **Do not short the cell terminals, the pack's test pads or the XT30 contacts.**
-- **Do not charge below 0 °C or above 45 °C: Charging a cold cell permanently damages it.**
+- **Do not connect a pack without its own protection circuit: The board has no cell protection.**
+- **Do not short the XT30 contacts on the board or the pack.**
+- **Do not charge below 0 °C or above 45 °C: Charging a cold lithium-ion cell permanently damages it.**
 - **Do not unplug the pack from J3 while the Pi runs on battery: The Pi loses power at once, which can corrupt its SD card or SSD.**
-- **Do not replace the pack's fuse: It is soldered to the pack board and is not user-serviceable. Contact PinGoblin support.**
 
-## Cells
+## Battery pack
 
-- Use only new, unprotected 18650 lithium-ion cells from a reputable manufacturer, rated for at least 5 A continuous discharge. Higher-rated cells run cooler and last longer.
-- Never use cells that are swollen, dented, leaking or hot, or that have a torn or damaged wrap.
-- Charge all the cells to within 0.1 V of each other before fitting them.
-- Fit cells only with the pack's switch OFF, following the + marks in each holder. Half the holders face the other way.
-- Third-party packs: Use only 2S lithium-ion packs that have their own protection circuit, with an XT30 plug wired + to pad 2.
-- The board cannot measure the cell temperature. The pack switches itself off at 59 °C, but nothing stops charging in the cold: Charge only between 0 °C and 45 °C. Keep the cells out of direct sunlight and away from heat sources, including the board.
+- Use only 2S lithium-ion packs that meet [Battery requirements](battery.md). Never use a pack that is swollen, dented, leaking or hot.
+- The board cannot measure the battery temperature, so nothing on the board stops charging in the cold or the heat: Charge only between 0 °C and 45 °C. Keep the pack out of direct sunlight and away from heat sources, including the board.
 - Do not leave a charging pack near flammable materials.
 
 ## Board
@@ -29,7 +24,7 @@ Lithium-ion cells store a lot of energy. Misuse can cause fire, burns or explosi
 - Do not run the board in an enclosure without ventilation, near water, or in condensing humidity.
 - Use a USB-C power adapter from a reputable manufacturer, certified to your country's safety standards.
 - Handle the board by its edges and use anti-static precautions: Electrostatic discharge can damage the components.
-- Do not modify the boards.
+- Do not modify the board.
 
 ## Intended use
 

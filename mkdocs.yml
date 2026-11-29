@@ -43,9 +43,29 @@ nav:
       - Shipping, storage and disposal: manual/shipping-storage.md
       - "Appendix A: Electrical characteristics": manual/appendix-a.md
       - "Appendix B: UPS HAT+ technical information": manual/appendix-b.md
-      - "Appendix C: UPS Pack technical information": manual/appendix-c.md
+      - Glossary: manual/glossary.md
       - Battery requirements: manual/battery.md
       - Important safety information: manual/safety.md
+  - Dual Battery Pack User Manual:
+      - pack-dual/index.md
+      - Installation: pack-dual/installation.md
+      - Operation: pack-dual/operation.md
+      - Troubleshooting: pack-dual/troubleshooting.md
+      - Specifications: pack-dual/specifications.md
+      - Storage, transport and disposal: pack-dual/storage.md
+      - Glossary: pack-dual/glossary.md
+      - Cell requirements: pack-dual/cells.md
+      - Important safety information: pack-dual/safety.md
+  - Quad Battery Pack User Manual:
+      - pack-quad/index.md
+      - Installation: pack-quad/installation.md
+      - Operation: pack-quad/operation.md
+      - Troubleshooting: pack-quad/troubleshooting.md
+      - Specifications: pack-quad/specifications.md
+      - Storage, transport and disposal: pack-quad/storage.md
+      - Glossary: pack-quad/glossary.md
+      - Cell requirements: pack-quad/cells.md
+      - Important safety information: pack-quad/safety.md
   - UPS HAT+ API:
       - api/index.md
       - Guide:
@@ -65,6 +85,7 @@ nav:
           - I²C bus and errors: api/reference/bus.md
           - Pi 5 supply monitor: api/reference/pimon.md
           - Command-line tool: api/reference/cli.md
+      - Glossary: api/glossary.md
 
 markdown_extensions:
   - admonition

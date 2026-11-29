@@ -18,7 +18,7 @@ The PinGoblin UPS HAT+ ratings on one page. Ranges are worst case over component
 | Software low-battery shutdown | 5 % charge or 6.2 V under load | Whichever comes first, with the ups-hat service running |
 | System voltage on the adapter, pack flat or removed | 7.12–7.32 V | Always above the turn-on voltage, so the Pi starts without a battery |
 | Switchover to battery | No interruption | The 5 V output stays above 4.90 V; checked on every board |
-| Battery | 2S lithium-ion, 6.0–8.4 V | PinGoblin UPS Pack DUAL or QUAD, or any protected 2S pack with an XT30 plug |
+| Battery | 2S lithium-ion, 6.0–8.4 V | Any 2S lithium-ion pack with its own protection circuit and an XT30 plug. Officially supported: PinGoblin UPS Pack DUAL and QUAD |
 | Battery connector | XT30 male, vertical (J3) | Pad 1 −, pad 2 + |
 | Charge voltage | 8.18–8.25 V | 8.20 V (4.10 V per cell) with the service running; 8.38–8.45 V before it first runs |
 | Charge current | 1.41–1.65 A (2S1P); 1.87–2.16 A (2S2P) | 0.95–1.08 A before the service first runs |
@@ -27,7 +27,7 @@ The PinGoblin UPS HAT+ ratings on one page. Ranges are worst case over component
 | Battery drain, ship mode (board off) | 20 µA maximum | 11 µA typical |
 | Battery drain, running with no load | 3 mA typical | Output on, Pi disconnected, 5 V LED lit |
 | Operating ambient temperature | 0–45 °C | Board, pack and Pi; the Raspberry Pi 5 itself is rated to 50 °C |
-| Charging ambient temperature | 0–45 °C | Not enforced by the board; keep the cells within this range |
+| Charging ambient temperature | 0–45 °C | Not enforced by the board; keep the pack within this range |
 | Storage temperature, board only | −20 to 60 °C | In its anti-static bag |
 | Converter thermal shutdown | 160–175 °C die | 10 °C hysteresis |
 | Charger thermal regulation / shutdown | 120 °C / 150 °C die | Charge current is reduced above 120 °C |

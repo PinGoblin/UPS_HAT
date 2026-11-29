@@ -30,4 +30,4 @@ from .faults import Fault, CATALOGUE, INFO, WARNING, CRITICAL
 from .bus import (UPSError, DeviceNotFound, BusError, NotSupported, LinuxI2C,
                   I2CDevice, open_bus)
 
-__version__ = "1.4.0"
+__version__ = "1.4.1"

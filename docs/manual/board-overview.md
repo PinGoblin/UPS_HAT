@@ -13,7 +13,7 @@ Power flows in one direction: USB-C input → charger → system rail (shared wi
 | J1 | USB-C input | Connect a USB-C power adapter here. Power only, no data. |
 | J2 | 40-pin header | Connects to the Raspberry Pi. Supplies 5.1 V and carries I²C. |
 | J3 | Battery connector (XT30, male) | Takes the pack's XT30 plug: pad 1 GND (−), pad 2 battery +. |
-| SW1 | Power button (marked QON) | Short press: wakes the board from its off (ship) state. Long press (about 15 s): resets power to the Pi. |
+| SW1 | Power button (marked QON) | Short press: Wakes the board from its off (ship) state. Hold for 12 s: Resets power to the Pi. |
 | D2 | Green LED (marked CHG) | On: charging. Off: charge complete or no input. Blinking: charge fault. |
 | D3 | Green LED (marked PWR) | On: 5.1 V output to the Pi is active. |
 | VBUS, PMID, SYS, BAT, 5V1, GND, EE_WP | Test pads | For service measurements, each marked with its signal: USB-C input, charger input, system rail, battery, 5.1 V output, ground and EEPROM write-protect. |

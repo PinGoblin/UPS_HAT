@@ -1,59 +1,99 @@
-# Raspberry Pi configuration
+# Raspberry Pi setup
 
-These steps assume Raspberry Pi OS Bookworm or later. Run the commands in a terminal on the Pi.
+Install the software on the Raspberry Pi after fitting the PinGoblin UPS HAT+ ([Installation](installation.md)). The software shuts the Pi down cleanly before the battery runs flat, then switches the board off. Without it, the board still powers the Pi, but the Pi loses power without a clean shutdown when the battery runs out.
 
-1. Enable I²C. Run `sudo raspi-config` and choose Interface Options → I2C, or add this line to `/boot/firmware/config.txt`:
+You need Raspberry Pi OS Bookworm or later and an internet connection. Run each command in a terminal on the Pi.
 
-    ```
-    dtparam=i2c_arm=on
-    ```
+## 1. Enable I²C
 
-2. Download the software and install the `ups_hat` library. This also installs the `ups-hat` command.
+Run `sudo raspi-config`, choose **Interface Options → I2C** and select **Yes**.
 
-    ```bash
-    sudo apt install -y git python3-pip
-    git clone https://github.com/PinGoblin/UPS_HAT
-    cd UPS_HAT
-    sudo pip install --break-system-packages .
-    ```
+## 2. Install the software
 
-3. Install the `ups-hat` service and its shutdown hook. The service watches the battery and shuts the Pi down when it runs low. The hook switches the board off at the end of a power-off on battery.
+```bash
+sudo apt update
+sudo apt install -y git python3-pip
+sudo pip install --break-system-packages git+https://github.com/PinGoblin/UPS_HAT
+```
 
-    ```bash
-    sudo mkdir -p /usr/local/lib/ups-hat
-    sudo cp -r examples /usr/local/lib/ups-hat/
-    sudo cp examples/systemd/ups-hat.service /etc/systemd/system/
-    sudo cp examples/systemd/ups-hat-shutdown /usr/lib/systemd/system-shutdown/
-    sudo chmod +x /usr/lib/systemd/system-shutdown/ups-hat-shutdown
-    ```
+This installs the `ups_hat` library and the `ups-hat` command.
 
-4. Tell the software your pack type. Open the service file with `sudo nano /etc/systemd/system/ups-hat.service` and set these lines:
+## 3. Install the service
 
-    ```
-    Environment=UPS_HAT_CELLS_PARALLEL=1
-    Environment=UPS_HAT_CELL_MAH=3000
-    ```
+Choose the line for your pack, and change `3000` to the capacity printed on one of your cells (mAh):
 
-    `UPS_HAT_CELLS_PARALLEL` is `1` for the DUAL pack (2S1P, charged at 1.5 A) and `2` for the QUAD pack or a larger third-party pack (2S2P, charged at 2.0 A). `UPS_HAT_CELL_MAH` is the capacity of one cell. Then start the service:
+=== "DUAL pack (2 cells)"
 
     ```bash
-    sudo systemctl daemon-reload
-    sudo systemctl enable --now ups-hat
+    sudo ups-hat install --pack dual --cell-mah 3000
     ```
 
-5. Raspberry Pi 5 only: allow full USB current. The Pi 5 may not detect a 5 A supply through the GPIO header, so by default it limits USB peripherals to 600 mA and may show a low-power warning. Add this line to `/boot/firmware/config.txt`:
+=== "QUAD pack (4 cells)"
+
+    ```bash
+    sudo ups-hat install --pack quad --cell-mah 3000
+    ```
+
+The command installs and starts two things:
+
+- **The `ups-hat` service:** Watches the battery every 2 s, and shuts the Pi down at 5 % charge.
+- **The shutdown hook:** Switches the board off at the end of a shutdown on battery, so the pack does not drain while the Pi is halted.
+
+It also sets the charge current for your pack: 1.5 A for a DUAL pack, 2.0 A for a QUAD pack. Use `--pack quad` for a third-party pack of 4 cells or more.
+
+## 4. Raspberry Pi 5 only: Allow full USB current
+
+A Raspberry Pi 5 cannot detect that the PinGoblin UPS HAT+ supplies 5 A, so it limits its USB ports to 600 mA and can show a low-power warning.
+
+1. Add this line to the end of `/boot/firmware/config.txt` (`sudo nano /boot/firmware/config.txt`):
 
     ```
     usb_max_current_enable=1
     ```
 
-    Then run `sudo rpi-eeprom-config --edit` and add this line:
+2. Run `sudo rpi-eeprom-config --edit` and add this line:
 
     ```
     PSU_MAX_CURRENT=5000
     ```
 
-6. Reboot with `sudo reboot`.
-7. Check the board and the software. `i2cdetect -y 1` should list **28** and **6b**, `ups-hat status` should print a report with no critical faults, and `systemctl status ups-hat` should show the service as active. If not, see [Troubleshooting](troubleshooting.md).
+## 5. Restart the Pi
 
-The [UPS HAT+ API](../api/index.md) section has more detail on the library, the service and the shutdown hook, and on using the board from MicroPython boards.
+```bash
+sudo reboot
+```
+
+## 6. Check that it works
+
+| Command | Expected result |
+| --- | --- |
+| `ups-hat status` | A report with the battery voltage and charge, and `Faults : none` |
+| `systemctl status ups-hat` | `active (running)` |
+
+If either check fails, see [Troubleshooting](troubleshooting.md).
+
+## Change the pack type or cell capacity
+
+Run the install command again with the new values, for example:
+
+```bash
+sudo ups-hat install --pack quad --cell-mah 3500
+```
+
+The settings are kept in `/etc/default/ups-hat`. You can also edit that file and then run `sudo systemctl restart ups-hat`.
+
+## Update the software
+
+```bash
+sudo pip install --break-system-packages --force-reinstall --no-deps git+https://github.com/PinGoblin/UPS_HAT
+sudo ups-hat install
+```
+
+The second command keeps your settings and restarts the service with the new version.
+
+## Remove the software
+
+```bash
+sudo ups-hat uninstall
+sudo pip uninstall --break-system-packages ups-hat
+```

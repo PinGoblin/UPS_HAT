@@ -21,6 +21,12 @@ The files in `docs/` are the master copy of both. CI builds and publishes the si
     ups-hat status
     ```
 
+3. Install the service that shuts the Pi down at low battery (`dual` or `quad` pack, and the capacity of one cell):
+
+    ```sh
+    sudo ups-hat install --pack dual --cell-mah 3000
+    ```
+
 ### MicroPython
 
 Download `ups_hat-mpy-<version>.zip` from the [latest release](https://github.com/PinGoblin/UPS_HAT/releases/latest), unzip it and copy the folder to the board:
@@ -52,7 +58,7 @@ print(ups.report(s))
 | Script | What it does |
 |---|---|
 | `examples/pi_status.py` | Prints the status once. |
-| `examples/pi_daemon.py` | The monitoring service: logs faults and shuts the Pi down at low battery. |
+| `examples/pi_daemon.py` | A standalone version of the `ups-hat service` loop, as a starting point for your own program. |
 | `examples/micropython_main.py` | MicroPython: prints the battery state every 2 s. |
 
 Every example runs without hardware with `--mock`, from a copy of this repository:
@@ -64,6 +70,10 @@ PYTHONPATH=. python3 examples/pi_status.py --mock
 ## Contributing
 
 Testing, CI, releases and the generated fault codes page: See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Version 1.5.0
+
+`sudo ups-hat install` installs the monitoring service and the shutdown hook, with the settings in `/etc/default/ups-hat`. The `examples/systemd` files are gone: They were not installed by pip, so the old copy commands only worked from a clone of the repository.
 
 ## Version 1.4.1
 

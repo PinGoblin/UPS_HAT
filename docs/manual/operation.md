@@ -23,7 +23,7 @@ The PinGoblin UPS HAT+ has no processor of its own. The Raspberry Pi reads the b
 
 ## When the pack switches itself off
 
-Some packs, including the PinGoblin UPS Pack, stay off after their protection or their own switch turns them off, until the board next has USB-C power: Connect the adapter to bring the pack back. On battery alone, the Pi loses power without a clean shutdown when the pack switches off.
+If the pack's protection switches it off, for example after a deep discharge, connect the adapter: The pack switches back on once it accepts charge. On battery alone, the Pi loses power without a clean shutdown when the pack switches off.
 
 ## Temperature limits
 

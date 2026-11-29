@@ -1,6 +1,6 @@
 # Battery requirements
 
-The PinGoblin UPS HAT+ takes any 2S lithium-ion pack that meets these requirements. The PinGoblin UPS Pack (DUAL and QUAD) meets all of them and is officially supported; its own documentation covers choosing and fitting cells.
+The PinGoblin UPS HAT+ takes any 2S lithium-ion pack that meets these requirements. The PinGoblin UPS Pack meets all of them and is officially supported: See the [PinGoblin UPS Pack DUAL](../pack-dual/index.md) and [PinGoblin UPS Pack QUAD](../pack-quad/index.md) manuals for choosing and fitting cells.
 
 | Requirement | Detail |
 | --- | --- |

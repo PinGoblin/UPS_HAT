@@ -15,8 +15,6 @@ You need Raspberry Pi OS Bookworm or later, an internet connection, and a USB-C 
 1. Switch the battery pack on, if it has a switch, and plug its XT30 lead into J3.
 2. Connect the USB-C adapter to J1. The Pi starts.
 
-Make the first start on the adapter: Some packs, including the PinGoblin UPS Pack, give no output until the board has had USB-C power once.
-
 !!! info "The Pi's own USB-C port"
     The Pi needs no supply of its own. If one is connected, the PinGoblin UPS HAT+ blocks it from feeding back into the board.
 

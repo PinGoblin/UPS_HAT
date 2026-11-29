@@ -2,7 +2,7 @@
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| Nothing happens when the pack is plugged in | The pack is switched off; it has not yet had USB-C power; or its protection switched it off after a deep discharge | Switch the pack on and plug in the USB-C adapter: It wakes the board and the pack, and charges the pack. After a shutdown on battery, press SW1 briefly. |
+| Nothing happens when the pack is plugged in | The pack is switched off, or its protection switched it off after a deep discharge | Switch the pack on and plug in the USB-C adapter: It wakes the board and the pack, and charges the pack. After a shutdown on battery, press SW1 briefly. |
 | The board runs from the adapter but never from the battery | The pack is switched off, over-discharged or too hot, or has a fault | Check the pack against its own documentation. Let a hot pack cool, then reconnect it and charge for at least 30 minutes. |
 | PWR LED off on battery, but on with the adapter | The pack is flat, or its over-discharge protection has switched it off | Charge with the adapter connected for at least 30 minutes. If it still does not run on battery, see the pack's documentation. |
 | The battery does not charge at all | The pack's protection is blocking charging, or the pack has a fault | Run `ups-hat status` and check the faults. Then see the pack's documentation. |

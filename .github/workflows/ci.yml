@@ -60,7 +60,7 @@ jobs:
         run: |
           pip install mypy
           python3 -m mypy.stubtest ups_hat --allowlist stubtest_allowlist.txt
-          python3 -m mypy ups_hat examples/pi_status.py examples/pi_daemon.py
+          python3 -m mypy ups_hat examples/pi_status.py examples/pi_daemon.py examples/ups_logger.py
       - name: Fault code page is up to date
         run: python3 tools/gen_faults_md.py --check
       - name: Versions and MicroPython file list agree

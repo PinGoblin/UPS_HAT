@@ -227,9 +227,16 @@ def _service(ups, run_dir=RUN_DIR, flag=LOWBATT_FLAG, polls=None, period=2.0, po
         pass
     log("ups-hat service started")
     shutting_down = False
+    on_battery = None
     n = 0
     while polls is None or n < polls:
         s = ups.poll()
+        if s.charger_ok and s.on_battery != on_battery:
+            if s.on_battery:
+                log("Mains lost: running on the battery (%s %% charge)" % ("--" if s.soc is None else "%.0f" % s.soc))
+            elif on_battery is not None:
+                log("Mains back: running on the adapter")
+            on_battery = s.on_battery
         tmp = os.path.join(run_dir, "status.json.tmp")
         with open(tmp, "w") as f:
             json.dump(s.to_dict(), f, default=str)

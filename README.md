@@ -59,6 +59,7 @@ print(ups.report(s))
 |---|---|
 | `examples/pi_status.py` | Prints the status once. |
 | `examples/pi_daemon.py` | A standalone version of the `ups-hat service` loop, as a starting point for your own program. |
+| `examples/ups_logger.py` | A complete application: logs to CSV, reports faults and power cuts, and shuts down at low battery. |
 | `examples/micropython_main.py` | MicroPython: prints the battery state every 2 s. |
 
 Every example runs without hardware with `--mock`, from a copy of this repository:

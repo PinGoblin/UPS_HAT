@@ -45,6 +45,7 @@ ups.run(interval_s=2)       # poll forever
 - [Installation](guide/install.md): Raspberry Pi OS or MicroPython.
 - [Concepts](guide/concepts.md): Polling, units, state of charge and the settings the library enforces.
 - [Power-off integration](guide/power-off.md): The service and shutdown hook that shut the Pi down at low battery.
+- [Complete example: Power logger](guide/example.md): A full application to start your own project from.
 - [Safety and limits](guide/safety.md): Limits the library enforces, and calls that can cause damage.
 - [Fault codes](faults.md): Every fault, its meaning and what to do.
 - [API reference](reference/ups.md): Every class, method and property.

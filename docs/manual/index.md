@@ -17,6 +17,7 @@ Set up a new board in this order:
 3. [Battery requirements](battery.md): Which cells to fit in the UPS Pack.
 4. [Installation](installation.md): Fit the board to the Pi and connect the pack.
 5. [Raspberry Pi setup](pi-configuration.md): Install the software that shuts the Pi down safely.
+6. [Test your setup](test-setup.md): A 10-minute power-cut test.
 
 ## Using the board
 

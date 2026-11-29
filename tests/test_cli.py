@@ -232,6 +232,21 @@ class ServiceLoopTests(BoardTestCase):
         self.assertTrue(os.path.exists(flag))
         off.assert_called_once_with()
 
+    def test_logs_mains_lost_and_back(self):
+        bus, u = self.make()
+        out = io.StringIO()
+        real_poll = u.poll
+        steps = iter([helpers.mains, battery, helpers.mains])
+
+        def poll():
+            next(steps)(bus)
+            return real_poll()
+        with mock.patch.object(u, "poll", side_effect=poll), redirect_stdout(out):
+            cli._service(u, run_dir=self.dir, flag=os.path.join(self.dir, "lowbatt"), polls=3, period=0,
+                         poweroff=mock.Mock())
+        self.assertIn("Mains lost: running on the battery", out.getvalue())
+        self.assertIn("Mains back: running on the adapter", out.getvalue())
+
     def test_service_ups_reads_settings(self):
         env = {"UPS_HAT_CELLS_PARALLEL": "2", "UPS_HAT_CELL_MAH": "3500", "UPS_HAT_LOW_SOC": "8",
                "UPS_HAT_STATE": "/tmp/x/s.json"}

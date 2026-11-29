@@ -28,3 +28,22 @@ def mock_i2c():
     bus.stusb.set_attached(True)
     bus.stusb.set_contract(3, 3.0)
     return bus
+
+
+def mock_power_cut(bus, n):
+    """Script a power cut on the simulated board, one step per poll.
+
+    Polls 0-2: on mains, charging. Polls 3-5: mains lost, running on the pack.
+    Poll 6 onwards: the pack is nearly flat (6.1 V under load).
+    """
+    def adc(**mv):
+        for k, v in mv.items():
+            bus.bq.adc[k] = int(v) & 0xFFFF
+    if n < 3:
+        bus.bq.set_status(vbus=True, pg=True, chg=3)
+        bus.stusb.set_attached(True)
+        adc(vbus=15000, ibus=900, vbat=7800, ibat=1000, vsys=7900)
+    else:
+        bus.bq.set_status(vbus=False, pg=False, chg=0)
+        bus.stusb.set_attached(False)
+        adc(vbus=0, ibus=0, vbat=7400 if n < 6 else 6100, ibat=-1500, vsys=7350 if n < 6 else 6050)

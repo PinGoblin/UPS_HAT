@@ -43,7 +43,6 @@ nav:
       - Shipping, storage and disposal: manual/shipping-storage.md
       - "Appendix A: Electrical characteristics": manual/appendix-a.md
       - "Appendix B: UPS HAT+ technical information": manual/appendix-b.md
-      - "Appendix C: UPS Pack technical information": manual/appendix-c.md
       - Battery requirements: manual/battery.md
       - Important safety information: manual/safety.md
   - UPS HAT+ API:

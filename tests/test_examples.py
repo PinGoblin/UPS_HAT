@@ -111,6 +111,18 @@ class ExampleScripts(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("status written to", p.stdout)
 
+    def test_ups_logger_mock_power_cut(self):
+        p = self.run_example("examples/ups_logger.py", "--mock")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        for text in ("Mains lost: running on the pack", "FAULT", "Battery low", "not shutting down"):
+            self.assertIn(text, p.stdout)
+        path = p.stdout.rsplit("Log written to ", 1)[1].strip()
+        with open(path) as f:
+            rows = f.read().splitlines()
+        self.assertTrue(rows[0].startswith("time,source,vbat_v"))
+        self.assertIn(",mains,", rows[1])
+        self.assertIn(",battery,", rows[-1])
+
     def test_micropython_example_mock_on_cpython(self):
         # Runs the MicroPython example's --mock path; machine is never imported.
         p = self.run_example("examples/micropython_main.py", "--mock")

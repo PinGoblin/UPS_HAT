@@ -36,6 +36,7 @@ nav:
           - Battery requirements: manual/battery.md
           - Installation: manual/installation.md
           - Raspberry Pi setup: manual/pi-configuration.md
+          - Test your setup: manual/test-setup.md
       - Using the board:
           - Operation: manual/operation.md
           - Software: manual/software.md
@@ -56,6 +57,7 @@ nav:
           - Installation: api/guide/install.md
           - Concepts: api/guide/concepts.md
           - Power-off integration: api/guide/power-off.md
+          - "Complete example: Power logger": api/guide/example.md
           - MicroPython notes: api/guide/micropython.md
           - Safety and limits: api/guide/safety.md
       - Fault codes: api/faults.md
@@ -80,6 +82,9 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
   - pymdownx.tabbed:
       alternate_style: true
 

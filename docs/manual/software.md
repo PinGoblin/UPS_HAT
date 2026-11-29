@@ -25,6 +25,10 @@ The `ups_hat` library and its `ups-hat` service do everything the PinGoblin UPS 
 
 To update or remove the software, see [Raspberry Pi setup](pi-configuration.md#update-the-software).
 
+## Your own program
+
+To make your own program react to power cuts, for example to save its work before the Pi shuts down, start from the complete example in the API guide: [Complete example: Power logger](../api/guide/example.md).
+
 ## Settings stay in the charger
 
 With its watchdog off, the charger keeps the service's settings even if the service stops. It returns to its own defaults (8.4 V, 1 A) only when the pack is disconnected, until the service next runs.

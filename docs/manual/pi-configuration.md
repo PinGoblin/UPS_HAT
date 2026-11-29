@@ -72,6 +72,8 @@ sudo reboot
 
 If either check fails, see [Troubleshooting](troubleshooting.md).
 
+Then run the power-cut test in [Test your setup](test-setup.md).
+
 ## Change the pack type or cell capacity
 
 Run the install command again with the new values, for example:
